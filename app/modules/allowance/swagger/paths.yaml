@@ -1,0 +1,182 @@
+tags:
+  - name: Allowance
+    description: Allowance Module
+
+paths:
+  /allowance:
+    post:
+      summary: Create a new allowance
+      tags:
+        - Allowance
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AllowanceCreateRequest'
+      responses:
+        '201':
+          description: Allowance created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AllowanceResponse'
+        '400':
+          description: Already exists
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AlreadyExists'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+        '500':
+          description: Internal server error
+
+    get:
+      summary: Find allowances
+      tags:
+        - Allowance
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AllowanceListResponse'
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal server error
+
+  /allowance/{allowanceId}:
+    get:
+      summary: Get allowance by ID
+      tags:
+        - Allowance
+      parameters:
+        - in: path
+          name: allowanceId
+          required: true
+          schema:
+            type: integer
+          description: The allowance ID
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AllowanceResponse'
+        '401':
+          description: Unauthorized
+        '400':
+          description: Allowance not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GeneralError'
+        '500':
+          description: Internal server error
+
+    delete:
+      summary: Delete allowance by ID
+      tags:
+        - Allowance
+      parameters:
+        - in: path
+          name: allowanceId
+          required: true
+          schema:
+            type: integer
+          description: The allowance ID
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeleteResponse'
+        '401':
+          description: Unauthorized
+        '400':
+          description: Allowance not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GeneralError'
+        '500':
+          description: Internal server error
+
+    put:
+      summary: Update allowance by ID
+      tags:
+        - Allowance
+      parameters:
+        - in: path
+          name: allowanceId
+          required: true
+          schema:
+            type: integer
+          description: The allowance ID
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AllowanceUpdateRequest'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResponse'
+        '401':
+          description: Unauthorized
+        '400':
+          description: Allowance not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GeneralError'
+        '500':
+          description: Internal server error
+
+  /allowance/admin/master:
+    get:
+      summary: Find All master allowances
+      tags:
+        - Allowance
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AllowanceMasterListResponse'
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal server error
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

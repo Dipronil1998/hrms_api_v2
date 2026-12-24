@@ -1,0 +1,117 @@
+components:
+  schemas:
+    Gratuity:
+      type: object
+      properties:
+        gratuityActNo:
+          type: string
+          minLength: 3
+          maxLength: 100
+          description: "Name of the gratuity"
+          example: gratuityActNo
+        coverageDate:
+          type: string
+          format: date
+          description: "Coverage date in DD-MM-YYYY format"
+        gratuityType:
+          type: integer
+          example: 1  
+        status:
+          type: boolean
+          example: true
+          description: "ID of the organization the gratuity belongs to"       
+      required:
+        - gratuityActNo
+        - orgId
+
+    GratuityResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          example: "success"
+        data:
+          type: string
+          example: "create"
+
+    ValidationError:
+      type: object
+      properties:
+        type:
+          type: string
+          example: "ValidationError"
+          description: "Type of error"
+        message:
+          type: string
+          example: "Bad request"
+          description: "Gratuity act no validation error message"
+        details:
+          type: array
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+                example: "gratuity_act_no"
+                description: "The field that failed validation"
+              message:
+                type: string
+                example: "gratuity_act_no must be unique"
+                description: "Validation error message for the field"
+      required:
+        - type
+        - message
+        - details
+
+    GratuityDetails:
+      type: object
+      properties:
+        gratuity_id:
+          type: integer
+          description: "ID of the gratuity"
+          example: 8
+        org_id:
+          type: integer
+          description: "ID of the organization"
+          example: 3
+        gratuity_act_no:
+          type: string
+          description: "Name of the gratuity act no"
+          example: "bomvolaaaa"
+        created_at:
+          type: string
+          format: date-time
+          description: "Timestamp when the designation was created"
+          example: "2024-10-21T22:21:45.475Z"
+        updated_at:
+          type: string
+          format: date-time
+          description: "Timestamp when the designation was last updated"
+          example: "2024-10-21T22:21:45.475Z"
+
+
+    GratuityDetailsResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          description: "Status of the response"
+          example: "success"
+        data:
+          $ref: '#/components/schemas/GratuityDetails'
+
+    GeneralError:
+      type: object
+      properties:
+        type:
+          type: string
+          description: "Type of the error"
+          example: "GeneralError"
+        message:
+          type: string
+          description: "Error message"
+          example: "Gratuity not found"
+        details:
+          type: string
+          description: "Detailed error trace"
+          example: "Error: Gratuity not found\n    at GetDesignationStrategies.execute"

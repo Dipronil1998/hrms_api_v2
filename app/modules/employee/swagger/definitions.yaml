@@ -1,0 +1,485 @@
+components:
+  schemas:
+    Employee:
+      type: object
+      properties:
+        employee_code:
+          type: string
+          description: Unique employee code
+        full_name:
+          type: string
+          description: Full name of the employee
+        first_name:
+          type: string
+          description: First name of the employee
+        last_name:
+          type: string
+          description: Last name of the employee
+        phone:
+          type: string
+          description: Primary phone number
+        alternative_phone:
+          type: string
+          description: Alternative phone number
+        email:
+          type: string
+          format: email
+          description: Email address
+        employment_type:
+          type: string
+          enum: [Full-time, Part-time, Contract]
+          description: Type of employment
+        provision_period_days:
+          type: integer
+          description: Provision period in days
+        contract_start:
+          type: string
+          format: date
+          description: Start date of the contract
+        contract_end:
+          type: string
+          format: date
+          description: End date of the contract
+        contract_amount:
+          type: number
+          format: float
+          description: Contract amount
+        branch_id:
+          type: integer
+          description: ID of the branch
+        department_id:
+          type: integer
+          description: ID of the department
+        designation_id:
+          type: integer
+          description: ID of the designation
+        date_of_birth:
+          type: string
+          format: date
+          description: Date of birth
+        gender:
+          type: string
+          enum: [male, female, other]
+          description: Gender
+        blood_group:
+          type: string
+          description: Blood group
+        marital_status:
+          type: string
+          enum: [single, married, divorced, widowed]
+          description: Marital status
+        join_date:
+          type: string
+          format: date
+          description: Joining date
+        status:
+          type: string
+          description: Employment status
+        is_new_hire:
+          type: boolean
+          description: Indicates if the employee is a new hire
+        guardian_name:
+          type: string
+          description: Name of the guardian
+        guardian_relationship:
+          type: string
+          description: Relationship with the guardian
+        is_same_permanent:
+          type: boolean
+          description: Indicates if the present address is the same as the permanent address
+        permanent_address:
+          type: string
+          description: Permanent address
+        permanent_city:
+          type: string
+          description: Permanent city
+        permanent_state:
+          type: string
+          description: Permanent state
+        permanent_country:
+          type: string
+          description: Permanent country
+        permanent_pincode:
+          type: string
+          description: Permanent pincode
+        permanent_location:
+          type: string
+          description: Permanent location
+        permanent_landmark:
+          type: string
+          description: Permanent landmark
+        present_address:
+          type: string
+          description: Present address
+        present_city:
+          type: string
+          description: Present city
+        present_state:
+          type: string
+          description: Present state
+        present_country:
+          type: string
+          description: Present country
+        present_pincode:
+          type: string
+          description: Present pincode
+        present_location:
+          type: string
+          description: Present location
+        present_landmark:
+          type: string
+          description: Present landmark
+        employment_status:
+          type: string
+          description: Employment status
+        logo:
+          type: string
+          format: binary
+          description: Employee logo or profile picture file
+      required:
+        - employee_code
+        - full_name
+        - email
+        - branch_id
+        - department_id
+        - designation_id
+        - status
+
+
+    EmployeeResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: Unique identifier of the employee
+        employee_code:
+          type: string
+          description: Unique employee code
+        full_name:
+          type: string
+          description: Full name of the employee
+        first_name:
+          type: string
+          description: First name of the employee
+        last_name:
+          type: string
+          description: Last name of the employee
+        phone:
+          type: string
+          description: Primary phone number
+        alternative_phone:
+          type: string
+          description: Alternative phone number
+        email:
+          type: string
+          format: email
+          description: Email address
+        employment_type:
+          type: string
+          description: Type of employment
+        branch_id:
+          type: integer
+          description: ID of the branch
+        department_id:
+          type: integer
+          description: ID of the department
+        designation_id:
+          type: integer
+          description: ID of the designation
+        status:
+          type: string
+          description: Current status of the employee
+        created_at:
+          type: string
+          format: date-time
+          description: Timestamp of when the employee was created
+        updated_at:
+          type: string
+          format: date-time
+          description: Timestamp of when the employee was last updated
+
+    EmployeeUpdate:
+      type: object
+      properties:
+        employee_code:
+          type: string
+          description: Unique employee code
+        full_name:
+          type: string
+          description: Full name of the employee
+        first_name:
+          type: string
+          description: First name of the employee
+        last_name:
+          type: string
+          description: Last name of the employee
+        phone:
+          type: string
+          description: Primary phone number
+        alternative_phone:
+          type: string
+          description: Alternative phone number
+        email:
+          type: string
+          format: email
+          description: Email address
+        employment_type:
+          type: string
+          enum: [Full-time, Part-time, Contract]
+          description: Type of employment
+        provision_period_days:
+          type: integer
+          description: Provision period in days
+        contract_start:
+          type: string
+          format: date
+          description: Start date of the contract
+        contract_end:
+          type: string
+          format: date
+          description: End date of the contract
+        contract_amount:
+          type: number
+          format: float
+          description: Contract amount
+        branch_id:
+          type: integer
+          description: ID of the branch
+        department_id:
+          type: integer
+          description: ID of the department
+        designation_id:
+          type: integer
+          description: ID of the designation
+        date_of_birth:
+          type: string
+          format: date
+          description: Date of birth
+        gender:
+          type: string
+          enum: [male, female, other]
+          description: Gender
+        blood_group:
+          type: string
+          description: Blood group
+        marital_status:
+          type: string
+          enum: [single, married, divorced, widowed]
+          description: Marital status
+        join_date:
+          type: string
+          format: date
+          description: Joining date
+        status:
+          type: string
+          description: Employment status
+        is_new_hire:
+          type: boolean
+          description: Indicates if the employee is a new hire
+        guardian_name:
+          type: string
+          description: Name of the guardian
+        guardian_relationship:
+          type: string
+          description: Relationship with the guardian
+        is_same_permanent:
+          type: boolean
+          description: Indicates if the present address is the same as the permanent address
+        permanent_address:
+          type: string
+          description: Permanent address
+        permanent_city:
+          type: string
+          description: Permanent city
+        permanent_state:
+          type: string
+          description: Permanent state
+        permanent_country:
+          type: string
+          description: Permanent country
+        permanent_pincode:
+          type: string
+          description: Permanent pincode
+        permanent_location:
+          type: string
+          description: Permanent location
+        permanent_landmark:
+          type: string
+          description: Permanent landmark
+        present_address:
+          type: string
+          description: Present address
+        present_city:
+          type: string
+          description: Present city
+        present_state:
+          type: string
+          description: Present state
+        present_country:
+          type: string
+          description: Present country
+        present_pincode:
+          type: string
+          description: Present pincode
+        present_location:
+          type: string
+          description: Present location
+        present_landmark:
+          type: string
+          description: Present landmark
+        logo:
+          type: string
+          format: binary
+          description: Employee logo or profile picture file
+      required:
+        - employee_code
+        - full_name
+        - email
+        - branch_id
+        - department_id
+        - designation_id
+        - status
+
+    NomineeUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Full name of the nominee
+        relationship:
+          type: string
+          description: Relationship of the nominee to the employee
+        date_of_birth:
+          type: string
+          format: date
+          description: Nominee's date of birth
+        contact_no:
+          type: string
+          description: Nominee's contact number
+        percentage_of_benefit:
+          type: integer
+          description: Percentage of benefit allocated to the nominee
+        address:
+          type: string
+          description: Address of the nominee
+        bank_name:
+          type: string
+          description: Bank name where the nominee holds an account
+        account_number:
+          type: string
+          description: Bank account number of the nominee
+        ifcs:
+          type: string
+          description: IFSC code of the nominee's bank branch
+        employee_nominee_file:
+          type: string
+          format: binary
+          description: A file representing the nominee's document (e.g., a photo or ID proof)
+      required:
+        - name
+        - relationship
+        - date_of_birth
+        - contact_no
+        - percentage_of_benefit
+        - address
+        - bank_name
+        - account_number
+
+
+    Nominee:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: Unique identifier of the nominee
+        name:
+          type: string
+          description: Name of the nominee
+        relationship:
+          type: string
+          description: Relationship of the nominee to the employee
+        date_of_birth:
+          type: string
+          format: date
+          description: Date of birth of the nominee
+        contact_no:
+          type: string
+          description: Contact number of the nominee
+        percentage_of_benefit:
+          type: string
+          description: Percentage of the benefit allocated to the nominee
+        address:
+          type: string
+          description: Address of the nominee
+        bank_name:
+          type: string
+          description: Bank name of the nominee
+        account_number:
+          type: string
+          description: Bank account number of the nominee
+        ifcs:
+          type: string
+          description: IFSC code of the bank
+        employee_nominee_file:
+          type: string
+          format: binary
+          description: Nominee's file (e.g., ID proof, image)
+
+    Family:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Full name of the family member
+        relationship:
+          type: string
+          description: Relationship of the family member to the employee
+        date_of_birth:
+          type: string
+          format: date
+          description: Date of birth of the family member
+        is_depend_on_family:
+          type: boolean
+          description: Indicates if the family member is dependent on the employee
+        contact_no:
+          type: string
+          description: Contact number of the family member
+        address:
+          type: string
+          description: Address of the family member
+        employee_family_file:
+          type: string
+          format: binary
+          description: File associated with the family member (e.g., a photo or document)
+      required:
+        - name
+        - relationship
+        - date_of_birth
+        - is_depend_on_family
+        - contact_no
+        - address
+
+    ValidationError:
+      type: object
+      properties:
+        type:
+          type: string
+          example: 'JoiValidationError'
+          description: 'Type of error'
+        message:
+          type: string
+          example: 'Validation failed'
+          description: 'General validation error message'
+        details:
+          type: array
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+                example: 'deptName'
+                description: 'The field that failed validation'
+              message:
+                type: string
+                example: 'dept name is not allowed to be empty'
+                description: 'Validation error message for the field'

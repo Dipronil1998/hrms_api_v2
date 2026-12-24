@@ -1,0 +1,99 @@
+name: Node.js CI/CD Pipeline
+
+on:
+  push:
+    branches: ['development']
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Install sshpass
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y sshpass
+      - name: Deploy to Contabo VPS
+        env:
+          SERVER_PASSWORD: ${{ secrets.SERVER_PASSWORD }}
+          HOST: ${{ secrets.HOST }}
+          USERNAME: ${{ secrets.USERNAME }}
+          GITHUB_TOKEN: ${{ secrets.TOKEN }}
+        run: |
+          # Create the deployment script
+          echo '
+            # Update package list and install Node.js if not present
+            if ! command -v node &> /dev/null; then
+              curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+              sudo apt-get install -y nodejs
+            fi
+
+            # Install PM2 globally if not present
+            if ! command -v pm2 &> /dev/null; then
+              sudo npm install -g pm2
+            fi
+
+            # Configure git to use HTTPS with token
+            git config --global credential.helper store
+            echo "https://oauth2:${TOKEN}@github.com" > ~/.git-credentials
+
+            # Navigate to app directory
+            cd /root/hrms_api_v2
+
+            # Reset any local changes if needed
+            git reset --hard
+            git checkout development
+            # Pull latest changes
+            git pull 
+
+            # Install dependencies if package.json changed
+            npm install
+
+            #sync prisma
+            npm run prisma:pull
+            npm run prisma:generate
+
+
+            # Restart PM2 process or start if not running
+            pm2 describe hrms_v2 > /dev/null
+            if [ $? -eq 0 ]; then
+              echo "Restarting existing PM2 process..."
+              pm2 restart hrms_v2 --update-env
+            else
+              echo "Starting new PM2 process..."
+               pm2 start npm --name "hrms_v2" -- start
+            fi
+
+            # Save PM2 process list
+            pm2 save
+
+            # Clean up git credentials
+            rm -f ~/.git-credentials
+          ' > deploy.sh
+
+          # Copy and execute deployment script
+          export SSHPASS=$SERVER_PASSWORD
+          sshpass -e scp -o StrictHostKeyChecking=no deploy.sh $USERNAME@$HOST:/root/
+          sshpass -e ssh -o StrictHostKeyChecking=no $USERNAME@$HOST "
+            chmod +x /root/deploy.sh
+            export GITHUB_TOKEN='${GITHUB_TOKEN}'
+            /root/deploy.sh
+          "
+
+          # Clean up
+          rm  deploy.sh
+      - name: Verify Deployment
+        env:
+          SERVER_PASSWORD: ${{ secrets.SERVER_PASSWORD }}
+          HOST: ${{ secrets.HOST }}
+          USERNAME: ${{ secrets.USERNAME }}
+        run: |
+          export SSHPASS=$SERVER_PASSWORD
+          sshpass -e ssh -o StrictHostKeyChecking=no $USERNAME@$HOST '
+            echo "Node.js version:"
+            node -v
+            echo -e "\nPM2 process list:"
+            pm2 list
+            echo -e "\nDetailed PM2 process info:"
+            pm2 show hrms_v2 || true
+          '

@@ -1,0 +1,162 @@
+tags:
+  - name: Stratutory
+    description: Stratutory Module
+
+paths:
+  /organization-statutory/organization-epf:
+    post:
+      summary: Create a new epf
+      tags:
+        - Stratutory
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EpfCreateRequest'
+      responses:
+        '201':
+          description: Epf created successfully
+        '422':
+          description: Unprocessable Entity
+        '500':
+          description: Internal server error
+
+    get:
+      summary: Retrieve Organization EPF details
+      tags:
+        - Stratutory
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Organization EPF details retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrganizationEpfResponse'
+        '404':
+          description: Organization EPF details not found
+        '500':
+          description: Internal server error
+
+  /organization-statutory/esi:
+    post:
+      summary: Create a new ESI
+      tags:
+        - Stratutory
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EsiCreateRequest'
+      responses:
+        '201':
+          description: ESI created successfully
+        '422':
+          description: Unprocessable Entity
+        '500':
+          description: Internal server error
+  
+    get:
+      summary: Get ESI details
+      tags:
+        - Stratutory
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: ESI details retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EsiCreateResponse'
+        '404':
+          description: ESI details not found
+        '500':
+          description: Internal server error
+
+  /organization-statutory/complience:
+    post:
+      summary: Create new compliance details
+      tags:
+        - Stratutory
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ComplienceCreateRequest'
+      responses:
+        '201':
+          description: Compliance details created successfully
+        '422':
+          description: Unprocessable Entity
+        '500':
+          description: Internal server error
+
+    get:
+      summary: Get compliance details
+      tags:
+        - Stratutory
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Successfully retrieved compliance details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ComplienceResponse'
+        '401':
+          description: Unauthorized
+        '404':
+          description: Compliance details not found
+        '500':
+          description: Internal server error
+
+  /organization-statutory/labour-welfare-fund:
+    post:
+      summary: Create or update Labour Welfare Fund details
+      tags:
+        - Stratutory
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LabourWelfareFundRequest'
+      responses:
+        '201':
+          description: Labour Welfare Fund details created or updated successfully
+        '422':
+          description: Unprocessable Entity
+        '500':
+          description: Internal server error
+
+    get:
+      summary: Retrieve Labour Welfare Fund details
+      tags:
+        - Stratutory
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Labour Welfare Fund details retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LabourWelfareFundResponse'
+        '404':
+          description: Labour Welfare Fund details not found
+        '500':
+          description: Internal server error

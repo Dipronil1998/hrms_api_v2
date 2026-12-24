@@ -1,0 +1,52 @@
+#!/usr/bin/env node
+
+const cluster = require('cluster');
+const os = require('os');
+const { logger } = require('../app/infrastructure/logging/logger');
+const database = require('../app/config/database');
+
+const numCPUs = os.cpus().length;
+
+async function initializeMaster() {
+  try {
+    // Initialize the database
+    await database.connect();
+
+    // Run migrations if necessary (only in master)
+    if (await database.checkMigrationStatus()) {
+      await database.runMigrations();
+    }
+
+    // Fork workers
+    for (let i = 0; i < numCPUs; i++) {
+      cluster.fork();
+    }
+
+    cluster.on('exit', (worker, code, signal) => {
+      logger.warn(`Worker ${worker.process.pid} died`);
+      cluster.fork();
+    });
+
+    process.on('SIGTERM', async () => {
+      logger.info('SIGTERM signal received in master: closing all workers and DB connection');
+      for (const id in cluster.workers) {
+        cluster.workers[id].kill();
+      }
+      await database.close();
+      process.exit(0);
+    });
+  } catch (error) {
+    console.error(error);
+    logger.error('Failed to initialize master process:', error);
+    process.exit(1);
+  }
+}
+if (process.env.NODE_ENV === 'production') {
+  if (cluster.isMaster) {
+    initializeMaster();
+  } else {
+    require('./worker');
+  }
+} else {
+  require('./worker');
+}

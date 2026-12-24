@@ -1,0 +1,394 @@
+tags:
+  - name: Employee
+    description: Employee Module
+
+paths:
+  /employee:
+    post:
+      summary: Create a new employee
+      tags:
+        - Employee
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Employee'
+      responses:
+        '201':
+          description: Employee created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    description: Unique identifier of the employee
+                  message:
+                    type: string
+                    description: Success message
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+        '500':
+          description: Internal server error
+
+
+  /employee/{id}:
+    get:
+      summary: Retrieve an employee's details
+      tags:
+        - Employee
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Unique identifier of the employee
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Employee details retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmployeeResponse'
+        '401':
+          description: Unauthorized. Invalid or missing token.
+        '404':
+          description: Employee not found.
+        '500':
+          description: Internal server error
+
+    put:
+      summary: Update an employee's details
+      tags:
+        - Employee
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Unique identifier of the employee
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/EmployeeUpdate'
+      responses:
+        '200':
+          description: Employee updated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    description: Unique identifier of the employee
+                  message:
+                    type: string
+                    description: Success message
+        '401':
+          description: Unauthorized. Invalid or missing token.
+        '404':
+          description: Employee not found.
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+        '500':
+          description: Internal server error
+
+
+  /employee/nominee/{empId}:
+    post:
+      summary: Create an employee's nominee details
+      tags:
+        - Employee
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: empId
+          in: path
+          required: true
+          description: Unique identifier of the employee
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/NomineeUpdate'
+      responses:
+        '200':
+          description: Nominee updated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    description: Unique identifier of the nominee
+                  message:
+                    type: string
+                    description: Success message
+        '401':
+          description: Unauthorized. Invalid or missing token.
+        '404':
+          description: Nominee not found.
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+        '500':
+          description: Internal server error
+
+    get:
+      summary: Get an employee's nominee details by ID
+      tags:
+        - Employee
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Unique identifier of the employee
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Nominee details retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Nominee'
+        '401':
+          description: Unauthorized. Invalid or missing token.
+        '404':
+          description: Nominee not found.
+        '500':
+          description: Internal server error
+
+  /employee/nominee/{empId}/update/{id}:
+    put:
+      summary: Update an employee's nominee details
+      tags:
+        - Employee
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: empId
+          in: path
+          required: true
+          description: Unique identifier of the employee
+          schema:
+            type: integer
+        - name: id
+          in: path
+          required: true
+          description: Unique identifier of the nominee
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/NomineeUpdate'
+      responses:
+        '200':
+          description: Nominee updated successfully
+        '401':
+          description: Unauthorized. Invalid or missing token.
+        '404':
+          description: Nominee not found.
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+        '500':
+          description: Internal server error
+
+  /employee/nominee/{employeeId}/delete/{nomineeId}:        
+    delete:
+      summary: Delete a nominee for a specific employee by nominee ID
+      tags:
+        - Employee
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: employeeId
+          in: path
+          required: true
+          description: Unique identifier of the employee
+          schema:
+            type: integer
+        - name: nomineeId
+          in: path
+          required: true
+          description: Unique identifier of the nominee to be deleted
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Nominee deleted successfully
+        '401':
+          description: Unauthorized. Invalid or missing token.
+        '404':
+          description: Nominee or employee not found.
+        '500':
+          description: Internal server error
+
+
+  /employee/family/{employeeId}:
+    post:
+      summary: Add a family member for a specific employee
+      tags:
+        - Employee
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: employeeId
+          in: path
+          required: true
+          description: Unique identifier of the employee for whom the family member is being added
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Family'
+      responses:
+        '201':
+          description: Family member added successfully
+        '422':
+          description: Unprocessable Entity. Validation error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+        '500':
+          description: Internal server error
+
+    get:
+      summary: Retrieve family details for a specific employee
+      tags:
+        - Employee
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: employeeId
+          in: path
+          required: true
+          description: Unique identifier of the employee whose family details are to be fetched
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Family details retrieved successfully
+        '404':
+          description: Employee not found
+        '500':
+          description: Internal server error
+
+  /employee/family/{empId}/update/{familyId}:
+    put:
+      summary: Update an employee's family details
+      tags:
+        - Employee
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: empId
+          in: path
+          required: true
+          description: Unique identifier of the employee
+          schema:
+            type: integer
+        - name: familyId
+          in: path
+          required: true
+          description: Unique identifier of the nominee
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Family'
+      responses:
+        '200':
+          description: Family updated successfully
+        '401':
+          description: Unauthorized. Invalid or missing token.
+        '404':
+          description: Family not found.
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+        '500':
+          description: Internal server error
+
+  /employee/family/{employeeId}/delete/{familyId}:
+    delete:
+      summary: Delete a specific family member's details for a given employee
+      tags:
+        - Employee
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: employeeId
+          in: path
+          required: true
+          description: Unique identifier of the employee whose family member is to be deleted
+          schema:
+            type: integer
+        - name: familyId
+          in: path
+          required: true
+          description: Unique identifier of the family member to be deleted
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Family member details deleted successfully
+        '404':
+          description: Employee or family member not found
+        '500':
+          description: Internal server error
+
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

@@ -1,0 +1,274 @@
+tags:
+  - name: Organization
+    description: Organization Module
+
+paths:
+  /organization/create-ownership:
+    post:
+      summary: Create a new ownership
+      tags:
+        - Organization
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OwnershipCreateRequest'
+      responses:
+        '201':
+          description: Allowance created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AllowanceResponse'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+        '500':
+          description: Internal server error
+
+  /organization/create-basic-information:
+    post:
+      summary: Create and Update Basic information for an organization
+      tags:
+        - Organization
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                landline:
+                  type: string
+                  description: Organization landline number
+                phone:
+                  type: string
+                  description: Contact phone number
+                email:
+                  type: string
+                  description: Contact email address
+                domain_name:
+                  type: string
+                  description: Domain name for the organization
+                tan_no:
+                  type: string
+                  description: TAN number of the organization
+                pan:
+                  type: string
+                  description: PAN number of the organization
+                industry_type:
+                  type: string
+                  description: Industry type of the organization
+                registration_type:
+                  type: string
+                  description: Registration type (e.g., Private Limited)
+                domain_authorization:
+                  type: string
+                  description: Domain authorization flag (1 for authorized)
+                date_of_org:
+                  type: string
+                  format: date
+                  description: Date of establishment
+                payment_type:
+                  type: string
+                  description: Type of payment (e.g., wages)
+                wages_type:
+                  type: string
+                  description: Type of wages (e.g., monthly)
+                address:
+                  type: string
+                  description: Organization's address
+                locality:
+                  type: string
+                  description: Locality
+                city:
+                  type: string
+                  description: City
+                state:
+                  type: string
+                  description: State ID
+                country:
+                  type: string
+                  description: Country name
+                pincode:
+                  type: string
+                  description: Postal code
+                landmark:
+                  type: string
+                  description: Landmark near the organization
+                act:
+                  type: object
+                  properties:
+                    act_name:
+                      type: array
+                      items:
+                        type: string
+                      description: List of act names
+                    reg_no:
+                      type: array
+                      items:
+                        type: string
+                      description: List of registration numbers
+                logo:
+                  type: string
+                  format: binary
+                  description: Logo file upload
+      responses:
+        '201':
+          description: Basic information created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Organization basic information created successfully'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrganisationValidationError'
+        '500':
+          description: Internal server error
+
+  /organization/create-org-branch:
+    post:
+      summary: Create Organization Branch
+      tags:
+        - Organization
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrganizationBranch'
+      responses:
+        '201':
+          description: Organization branch created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrganizationBranchResponse'
+        '404':
+          description: Invalid Input
+        '500':
+          description: Internal server error
+
+  /organization/org-branch:
+    get:
+      summary: Organization All Branch
+      tags:
+        - Organization
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrganizationBranchListResponse'
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal server error
+
+  /organization/org-branch/{id}:
+    get:
+      summary: Get organization branch by branchID
+      tags:
+        - Organization
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+          description: The branch ID
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrganizationBranchResponse'
+        '401':
+          description: Unauthorized
+        '400':
+          description: Organization branch not found
+        '500':
+          description: Internal server error
+
+  /organization/modify-org-branch/{id}:
+    post:
+      summary: Update Organization Branch
+      tags:
+        - Organization
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+          description: The Branch ID
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateOrganizationBranch'
+      responses:
+        '201':
+          description: Update Organization branch successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrganizationBranchResponse'
+        '404':
+          description: Invalid Input
+        '500':
+          description: Internal server error
+
+  /organization/get-ownership:
+    get:
+      summary:
+        - OrganizationShow all ownership
+      tags:
+        - Organization
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OwnershipListResponse'
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal server error
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: Bearer
+      bearerFormat: JWT

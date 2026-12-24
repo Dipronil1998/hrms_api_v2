@@ -1,0 +1,65 @@
+components:
+  schemas:
+    Allowance:
+      type: object
+      properties:
+        allowanceName:
+          type: string
+          example: "Transport Allowance"
+        slug:
+          type: string
+          example: "transport-allowance"
+        allowanceType:
+          type: string
+          example: "percentage"
+        allowanceValue:
+          type: number
+          example: 1000
+        noWorkNoPay:
+          type: boolean
+          example: true
+        isEsiWages:
+          type: boolean
+          example: true
+        isEpfWages:
+          type: boolean
+          example: true
+        status:
+          type: boolean
+          example: true
+    Holiday:
+      type: object
+      properties:
+        holidayName:
+          type: string
+          example: "Independence Day"
+        holidayDate:
+          type: string
+          format: date
+          example: "2024-05-15"
+        holidayType:
+          type: string
+          example: "National"
+    PTax:
+      type: object
+      properties:
+        year:
+          type: string
+          example: "2022"
+        toYear:
+          type: string
+          example: "2023"
+        taxCal:
+          type: array
+          items:
+            type: object
+            properties:
+              salary:
+                type: string
+                example: "1-10000"
+              taxAmount:
+                type: number
+                example: 0
+        stateId:
+          type: integer
+          example: 2

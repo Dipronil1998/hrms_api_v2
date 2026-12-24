@@ -1,0 +1,180 @@
+components:
+  schemas:
+    Department:
+      type: object
+      properties:
+        deptName:
+          type: string
+          minLength: 3
+          maxLength: 100
+          description: 'Name of the department'
+        orgId:
+          type: integer
+          description: 'ID of the organization the department belongs to'
+      required:
+        - deptName
+        - orgId
+
+    DepartmentUpdate:
+      type: object
+      properties:
+        deptName:
+          type: string
+          minLength: 3
+          maxLength: 100
+          description: 'Name of the department'
+        orgId:
+          type: integer
+          description: 'ID of the organization the department belongs to'
+
+    DepartmentResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          example: 'success'
+        data:
+          type: object
+          properties:
+            department_id:
+              type: integer
+              example: 24
+            org_id:
+              type: integer
+              example: 3
+            name:
+              type: string
+              example: 'Finance2'
+            created_at:
+              type: string
+              format: date-time
+              example: '2024-10-23T10:38:27.173Z'
+            updated_at:
+              type: string
+              format: date-time
+              example: '2024-10-23T10:38:27.173Z'
+
+    ValidationError:
+      type: object
+      properties:
+        type:
+          type: string
+          example: 'JoiValidationError'
+          description: 'Type of error'
+        message:
+          type: string
+          example: 'Validation failed'
+          description: 'General validation error message'
+        details:
+          type: array
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+                example: 'deptName'
+                description: 'The field that failed validation'
+              message:
+                type: string
+                example: 'dept name is not allowed to be empty'
+                description: 'Validation error message for the field'
+      required:
+        - type
+        - message
+        - details
+
+    DepartmentListResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          example: 'success'
+          description: 'The status of the response'
+        data:
+          type: object
+          properties:
+            departments:
+              type: array
+              items:
+                $ref: '#/components/schemas/Department'
+              description: 'List of departments'
+            total:
+              type: integer
+              description: 'Total number of departments'
+              example: 6
+
+    DepartmentDetails:
+      type: object
+      properties:
+        department_id:
+          type: integer
+          description: 'ID of the department'
+          example: 2
+        org_id:
+          type: integer
+          description: 'ID of the organization'
+          example: 1
+        name:
+          type: string
+          description: 'Name of the department'
+          example: 'Finance'
+        created_at:
+          type: string
+          format: date-time
+          description: 'Timestamp when the department was created'
+          example: '2024-10-21T22:21:45.475Z'
+        updated_at:
+          type: string
+          format: date-time
+          description: 'Timestamp when the department was last updated'
+          example: '2024-10-21T22:21:45.475Z'
+
+    DepartmentDetailsResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          description: 'Status of the response'
+          example: 'success'
+        data:
+          $ref: '#/components/schemas/DepartmentDetails'
+
+    GeneralError:
+      type: object
+      properties:
+        type:
+          type: string
+          description: 'Type of the error'
+          example: 'GeneralError'
+        message:
+          type: string
+          description: 'Error message'
+          example: 'Department not found'
+        details:
+          type: string
+          description: 'Detailed error trace'
+          example: "Error: Department not found\n    at GetDesignationStrategies.execute"
+
+    DeleteResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          description: 'Status of the operation'
+          example: 'success'
+        data:
+          type: string
+          description: 'Message confirming the successful deletion of the department'
+          example: 'Department deleted successfully.'
+
+    UpdateResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          description: 'Status of the operation'
+          example: 'success'
+        data:
+          type: string
+          description: 'Message confirming the successful deletion of the department'
+          example: 'Department update successfully.'

@@ -1,0 +1,156 @@
+tags:
+  - name: Department
+    description: Department Module
+
+paths:
+  /department:
+    post:
+      summary: Create a new department
+      tags:
+        - Department
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Department'
+      responses:
+        '201':
+          description: Department created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DepartmentResponse'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+        '500':
+          description: Internal server error
+
+    get:
+      summary: Find department
+      tags:
+        - Department
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DepartmentListResponse'
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal server error
+
+  /department/{deptId}:
+    get:
+      summary: Get department by ID
+      tags:
+        - Department
+      parameters:
+        - in: path
+          name: deptId
+          required: true
+          schema:
+            type: integer
+          description: The dept ID
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DepartmentDetailsResponse'
+        '401':
+          description: Unauthorized
+        '400':
+          description: Department not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GeneralError'
+        '500':
+          description: Internal server error
+
+    delete:
+      summary: Delete department by ID
+      tags:
+        - Department
+      parameters:
+        - in: path
+          name: deptId
+          required: true
+          schema:
+            type: integer
+          description: The dept ID
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeleteResponse'
+        '401':
+          description: Unauthorized
+        '400':
+          description: Department not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GeneralError'
+        '500':
+          description: Internal server error
+
+    put:
+      summary: Update department by ID
+      tags:
+        - Department
+      parameters:
+        - in: path
+          name: deptId
+          required: true
+          schema:
+            type: integer
+          description: The dept ID
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Department'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResponse'
+        '401':
+          description: Unauthorized
+        '400':
+          description: Department not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GeneralError'
+        '500':
+          description: Internal server error
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

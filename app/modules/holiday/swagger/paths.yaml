@@ -1,0 +1,167 @@
+tags:
+  - name: Holiday
+    description: Holiday Module
+
+paths:
+  /holiday:
+    post:
+      summary: Create a new holiday
+      tags:
+        - Holiday
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Holiday'
+      responses:
+        '201':
+          description: DesignaHolidaytion created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HolidayResponse'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+        '500':
+          description: Internal server error
+
+    get:
+      summary: Find Holiday
+      tags:
+        - Holiday
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HolidayListResponse'
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal server error
+
+  /holiday/{holidayId}:
+    get:
+      summary: Get Holiday by ID
+      tags:
+        - Holiday
+      parameters:
+        - in: path
+          name: holidayId
+          required: true
+          schema:
+            type: integer
+          description: The holiday ID
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HolidayDetailsResponse'
+        '401':
+          description: Unauthorized
+        '400':
+          description: Holiday not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HolidayGeneralError'
+        '500':
+          description: Internal server error
+
+    delete:
+      summary: Delete Holiday by ID
+      tags:
+        - Holiday
+      parameters:
+        - in: path
+          name: holidayId
+          required: true
+          schema:
+            type: integer
+          description: The holiday ID
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HolidayDeleteResponse'
+        '401':
+          description: Unauthorized
+        '400':
+          description: Holiday not found or you cannot delete master holiday.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  errorType:
+                    type: string
+                    enum: [holiday_not_found, master_holiday_delete_error]
+                  errors:
+                    type: array
+                    items:
+                      oneOf:
+                        - $ref: '#/components/schemas/HolidayGeneralError'
+                        - $ref: '#/components/schemas/HolidayMasterDeleteError'
+
+        '500':
+          description: Internal server error
+
+    put:
+      summary: Update Holiday by ID
+      tags:
+        - Holiday
+      parameters:
+        - in: path
+          name: holidayId
+          required: true
+          schema:
+            type: integer
+          description: The holiday ID
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Holiday'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HolidayUpdateResponse'
+        '401':
+          description: Unauthorized
+        '400':
+          description: Holiday not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HolidayGeneralError'
+        '500':
+          description: Internal server error
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

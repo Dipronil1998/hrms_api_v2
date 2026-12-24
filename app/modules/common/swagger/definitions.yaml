@@ -1,0 +1,42 @@
+components:
+  schemas:
+    State:
+      type: object
+      properties:
+        state_id:
+          type: integer
+          description: 'Unique identifier for the state'
+          example: 1
+        state_name:
+          type: string
+          description: 'Name of the state'
+          example: 'Maharashtra'
+        state_code:
+          type: string
+          description: 'State code abbreviation'
+          example: 'MH'
+        is_union_territory:
+          type: boolean
+          description: 'Indicates if the state is a Union Territory'
+          example: false
+        capital_city:
+          type: string
+          description: 'Capital city of the state'
+          example: 'Mumbai'
+
+    StateListResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          description: 'The status of the response'
+          example: 'success'
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Common'
+          description: 'List of states'
+        total:
+          type: integer
+          description: 'Total number of states in the list'
+          example: 24

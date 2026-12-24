@@ -1,0 +1,271 @@
+components:
+  schemas:
+    AllowanceCreateRequest:
+      type: object
+      properties:
+        allowanceName:
+          type: string
+          minLength: 3
+          maxLength: 100
+          description: 'Name of the allowance'
+          example: 'Transport Allowance'
+        slug:
+          type: string
+          minLength: 3
+          maxLength: 100
+          description: 'Slug for the allowance'
+          example: 'transport-allowance'
+        orgId:
+          type: integer
+          description: 'ID of the organization the allowance belongs to'
+          example: 1
+        allowanceType:
+          type: string
+          enum: ['percentage', 'fixed']
+          description: 'Type of the allowance (percentage or fixed)'
+          example: 'percentage'
+        allowanceValue:
+          type: number
+          description: 'Value of the allowance'
+          example: 1000
+        noWorkNoPay:
+          type: boolean
+          description: 'Indicates if the allowance is impacted by no work no pay policy'
+          example: true
+        isEsiWages:
+          type: boolean
+          description: 'Indicates if the allowance is included in ESI wages'
+          example: true
+        isEpfWages:
+          type: boolean
+          description: 'Indicates if the allowance is included in EPF wages'
+          example: true
+        status:
+          type: boolean
+          description: 'Status of the allowance (active or inactive)'
+          example: true
+      required:
+        - allowanceName
+        - slug
+        - orgId
+        - allowanceType
+        - allowanceValue
+
+    AllowanceResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          example: 'success'
+        data:
+          type: object
+          properties:
+            org_id:
+              type: integer
+              example: 1
+            allowance_name:
+              type: string
+              example: 'Transport Allowance'
+            slug:
+              type: string
+              example: 'transport-allowance'
+            status:
+              type: boolean
+              example: true
+            created_at:
+              type: string
+              format: date-time
+              example: '2024-10-24T08:53:03.055Z'
+            updated_at:
+              type: string
+              format: date-time
+              example: '2024-10-24T08:53:03.055Z'
+
+    AllowanceUpdateRequest:
+      type: object
+      properties:
+        allowanceName:
+          type: string
+          minLength: 3
+          maxLength: 100
+          description: 'Name of the allowance'
+          example: 'Transport Allowance'
+        slug:
+          type: string
+          minLength: 3
+          maxLength: 100
+          description: 'Slug for the allowance'
+          example: 'transport-allowance'
+        orgId:
+          type: integer
+          description: 'ID of the organization the allowance belongs to'
+          example: 1
+        allowanceType:
+          type: string
+          enum: ['percentage', 'fixed']
+          description: 'Type of the allowance (percentage or fixed)'
+          example: 'percentage'
+        allowanceValue:
+          type: number
+          description: 'Value of the allowance'
+          example: 1000
+        noWorkNoPay:
+          type: boolean
+          description: 'Indicates if the allowance is impacted by no work no pay policy'
+          example: true
+        isEsiWages:
+          type: boolean
+          description: 'Indicates if the allowance is included in ESI wages'
+          example: true
+        isEpfWages:
+          type: boolean
+          description: 'Indicates if the allowance is included in EPF wages'
+          example: true
+        status:
+          type: boolean
+          description: 'Status of the allowance (active or inactive)'
+          example: true
+
+    AllowanceListResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          example: 'success'
+          description: 'The status of the response'
+        data:
+          type: object
+          properties:
+            allowances:
+              type: array
+              items:
+                $ref: '#/components/schemas/AllowanceResponse'
+              description: 'List of allowances'
+            total:
+              type: integer
+              description: 'Total number of allowances'
+              example: 6
+
+    ValidationError:
+      type: object
+      properties:
+        type:
+          type: string
+          example: 'JoiValidationError'
+          description: 'Type of error'
+        message:
+          type: string
+          example: 'Validation failed'
+          description: 'General validation error message'
+        details:
+          type: array
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+                example: 'allowanceName'
+                description: 'The field that failed validation'
+              message:
+                type: string
+                example: 'allowanceName is not allowed to be empty'
+                description: 'Validation error message for the field'
+      required:
+        - type
+        - message
+        - details
+
+    GeneralError:
+      type: object
+      properties:
+        type:
+          type: string
+          description: 'Type of the error'
+          example: 'GeneralError'
+        message:
+          type: string
+          description: 'Error message'
+          example: 'Allowance not found'
+        details:
+          type: string
+          description: 'Detailed error trace'
+          example: "Error: Allowance not found\n    at GetAllowanceStrategies.execute"
+
+    DeleteResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          description: 'Status of the operation'
+          example: 'success'
+        data:
+          type: string
+          description: 'Message confirming the successful deletion of the allowance'
+          example: 'Allowance deleted successfully.'
+
+    UpdateResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          description: 'Status of the operation'
+          example: 'success'
+        data:
+          type: string
+          description: 'Message confirming the successful update of the allowance'
+          example: 'Allowance updated successfully.'
+
+    AlreadyExists:
+      type: object
+      properties:
+        type:
+          type: string
+          description: 'Type of the error'
+          example: 'GeneralError'
+        message:
+          type: string
+          description: 'Error message'
+          example: 'Allowance already exists.'
+        details:
+          type: string
+          description: 'Detailed error trace'
+          example: "Error: Allowance already exists.\n"
+      required:
+        - type
+        - message
+        - details
+
+    AllowanceMasterResponse:
+      type: object
+      properties:
+        allowance_master_id:
+          type: integer
+          example: 1
+        allowance_master_name:
+          type: string
+          example: "HRA"
+        slug:
+          type: string
+          example: "hra"
+        status:
+          type: boolean
+          example: true
+        created_at:
+          type: string
+          format: date-time
+          example: "2024-10-31T06:37:34.179Z"
+        updated_at:
+          type: string
+          format: date-time
+          example: "2024-10-31T06:37:34.179Z"
+
+    AllowanceMasterListResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          example: "success"
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/AllowanceMasterResponse'

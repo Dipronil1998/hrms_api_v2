@@ -1,0 +1,373 @@
+components:
+  schemas:
+    Allowance:
+      type: object
+      properties:
+        allowanceName:
+          type: string
+          example: "Transport Allowance"
+        slug:
+          type: string
+          example: "transport-allowance"
+        allowanceType:
+          type: string
+          example: "percentage"
+        allowanceValue:
+          type: number
+          example: 1000
+        noWorkNoPay:
+          type: boolean
+          example: true
+        isEsiWages:
+          type: boolean
+          example: true
+        isEpfWages:
+          type: boolean
+          example: true
+        status:
+          type: boolean
+          example: true
+    AllowanceList:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+            - success
+          description: The status of the API response.
+        data:
+          type: array
+          items:
+            type: object
+            properties:
+              allowance_id:
+                type: integer
+                description: Unique identifier for the allowance.
+              allowance_name:
+                type: string
+                description: Name of the allowance.
+              slug:
+                type: string
+                description: URL-friendly identifier for the allowance name.
+              org_id:
+                type: integer
+                nullable: true
+                description: Identifier of the organization, null if not associated.
+              allowance_type:
+                type: string
+                description: Type of the allowance, such as percentage or fixed.
+              allowance_value:
+                type: number
+                description: The value of the allowance.
+              no_work_no_pay:
+                type: boolean
+                description: Indicates if the allowance follows a "no work, no pay" policy.
+              is_esi_wages:
+                type: boolean
+                description: Indicates if the allowance is included in ESI wages.
+              is_epf_wages:
+                type: boolean
+                description: Indicates if the allowance is included in EPF wages.
+              status:
+                type: boolean
+                description: Status of the allowance (active/inactive).
+              created_at:
+                type: string
+                format: date-time
+                description: Timestamp when the allowance was created.
+              updated_at:
+                type: string
+                format: date-time
+                description: Timestamp when the allowance was last updated.
+    Holiday:
+      type: object
+      properties:
+        holidayName:
+          type: string
+          example: "Independence Day"
+        holidayDate:  
+          type: string
+          example: "2024-05-15"
+        holidayType:
+          type: string
+          example: "National"
+    HolidayList:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+            - success
+          description: The status of the API response.
+        data:
+          type: object
+          properties:
+            holidays:
+              type: array
+              items:
+                type: object
+                properties:
+                  holiday_id:
+                    type: integer
+                    description: Unique identifier for the holiday.
+                  org_id:
+                    type: integer
+                    nullable: true
+                    description: Identifier of the organization, null if not associated.
+                  holiday_date:
+                    type: string
+                    format: date-time
+                    description: Holiday Date.
+                  holiday_name:
+                    type: string
+                    description: Holiday Name
+                  holiday_type:
+                    type: string
+                    description: Holiday Type
+                  created_at:
+                    type: string
+                    format: date-time
+                    description: Timestamp when the allowance was created.
+                  updated_at:
+                    type: string
+                    format: date-time
+                    description: Timestamp when the allowance was last updated.
+    Ptax:
+      type: object
+      properties:
+        year:
+          type: string
+          description: The starting year of the tax calculation.
+          example: "2022"
+        to_year:
+          type: string
+          description: The ending year of the tax calculation.
+          example: "2023"
+        tax_cal:
+          type: array
+          description: List of tax slabs with their corresponding tax amounts.
+          items:
+            type: object
+            properties:
+              salary:
+                type: string
+                description: Salary range for the tax slab.
+                example: "1-10000"
+              tax_amount:
+                type: number
+                description: Tax amount for the corresponding salary range.
+                example: 0
+        state_id:
+          type: integer
+          description: The state identifier associated with the tax calculation.
+          example: 2
+    PtaxList:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+            - success
+          description: The status of the API response.
+        data:
+          type: array
+          description: List of professional tax details.
+          items:
+            type: object
+            properties:
+              ptax_id:
+                type: integer
+                description: Unique identifier for the professional tax.
+                example: 1
+              year:
+                type: integer
+                description: The starting year of the tax calculation.
+                example: 2022
+              to_year:
+                type: integer
+                description: The ending year of the tax calculation.
+                example: 2023
+              created_at:
+                type: string
+                format: date-time
+                description: Timestamp when the record was created.
+                example: "2024-12-18T11:23:04.819Z"
+              updated_at:
+                type: string
+                format: date-time
+                description: Timestamp when the record was last updated.
+                example: "2024-12-18T11:23:04.819Z"
+              tax_cal:
+                type: array
+                description: List of tax slabs with corresponding tax amounts.
+                items:
+                  type: object
+                  properties:
+                    salary:
+                      type: string
+                      nullable: true
+                      description: Salary range for the tax slab, formatted as a string (optional).
+                      example: "1-10000"
+                    min_salary:
+                      type: integer
+                      nullable: true
+                      description: Minimum salary for the tax slab (optional).
+                      example: 1001
+                    max_salary:
+                      type: integer
+                      nullable: true
+                      description: Maximum salary for the tax slab (optional).
+                      example: 10000
+                    tax_amount:
+                      type: number
+                      description: Tax amount for the corresponding salary range.
+                      example: 10
+              state_id:
+                type: integer
+                description: Identifier for the state associated with the tax calculation.
+                example: 7
+              indian_states:
+                type: object
+                description: Details of the Indian state associated with the professional tax.
+                properties:
+                  state_id:
+                    type: integer
+                    description: Unique identifier for the state.
+                    example: 7
+                  state_name:
+                    type: string
+                    description: Name of the state.
+                    example: "Uttar Pradesh"
+                  state_code:
+                    type: string
+                    description: Code of the state.
+                    example: "UP"
+                  is_union_territory:
+                    type: boolean
+                    description: Whether the state is a Union Territory.
+                    example: false
+                  capital_city:
+                    type: string
+                    description: Capital city of the state.
+                    example: "Lucknow"
+    
+    LWF:
+      type: object
+      properties:
+        state_id:
+          type: integer
+          example: 1
+        employee_contribution:  
+          type: integer
+          example: 3
+        employer_contribution:
+          type: integer
+          example: 15
+        deduction_type:
+          type: string
+          example: "half yearly"
+        first_deduction_month:
+          type: string
+          example: "April"
+        second_deduction_month:
+          type: string
+          example: "October"
+
+    LWFlist:
+      type: object
+      properties:
+        labour_welfare_fund_id:
+          type: integer
+          example: 1
+        state_id:
+          type: integer
+          example: 5
+        employee_contribution:
+          type: number
+          format: float
+          example: 3.0
+        employer_contribution:
+          type: number
+          format: float
+          example: 15.0
+        deduction_type:
+          type: string
+          example: "Half Yearly"
+        first_deduction_month:
+          type: string
+          example: "April"
+        second_deduction_month:
+          type: string
+          example: "October"
+        indian_states:
+          type: object
+          properties:
+            state_id:
+              type: integer
+              example: 5
+            state_name:
+              type: string
+              example: "West Bengal"
+            state_code:
+              type: string
+              example: "WB"
+            is_union_territory:
+              type: boolean
+              example: false
+            capital_city:
+              type: string
+              example: "Kolkata"
+
+    ESI:
+      type: object
+      properties:
+        employee_contribution:
+          type: string
+          example: "180"
+        employer_contribution:
+          type: string
+          example: "180"
+        decuction_cycle:
+          type: string
+          example: "Half Yearly"
+        state_id:
+          type: integer
+          example: 2
+
+    ESIlist:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+            - success
+          description: The status of the API response.
+        data:
+          type: array
+          items:
+            type: object
+            properties:
+              esi_id:
+                type: integer
+                description: Unique identifier for the allowance.
+              employee_contribution:
+                type: string
+                description: employee contribution.
+              employer_contribution:
+                type: string
+                description: employer contribution.
+              decuction_cycle:
+                type: integer
+                nullable: true
+                description: decuction cycle.
+              created_at:
+                type: string
+                format: date-time
+                description: Timestamp when the allowance was created.
+              updated_at:
+                type: string
+                format: date-time
+                description: Timestamp when the allowance was last updated.
+              state_id:
+                type: Number
+                description: "State Id"

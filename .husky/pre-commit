@@ -1,0 +1,6 @@
+# #!/bin/sh
+# . "$(dirname "$0")/_/husky.sh"
+
+# node scripts/check-branch-name.js
+# npx lint-staged || exit 1
+# npm run check-migrations || exit 1

@@ -1,0 +1,215 @@
+components:
+  schemas:
+    Holiday:
+      type: object
+      properties:
+        holidayName:
+          type: string
+          minLength: 3
+          maxLength: 100
+          description: 'Name of the designation'
+        holidayDate:
+          type: string
+          format: date
+          description: 'Holiday date in DD-MM-YYYY format'
+        holidayType:
+          type: string
+          minLength: 3
+          maxLength: 100
+          description: 'Name of the holiday type'
+      required:
+        - designationName
+
+    HolidayUpdate:
+      type: object
+      properties:
+        holidayName:
+          type: string
+          minLength: 3
+          maxLength: 100
+          description: 'Name of the designation'
+        holidayDate:
+          type: string
+          format: date
+          description: 'Holiday date in DD-MM-YYYY format'
+        holidayType:
+          type: string
+          minLength: 3
+          maxLength: 100
+          description: 'Name of the holiday type'
+
+    HolidayResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          example: 'success'
+        data:
+          type: object
+          properties:
+            holidayId:
+              type: integer
+              example: 24
+            orgId:
+              type: integer
+              example: 3
+            holidayName:
+              type: string
+              example: 'May day'
+            holidayDate:
+              type: string
+              format: Date
+              example: '25-08-2025'
+            holidayType:
+              type: string
+              example: 'National'
+            created_at:
+              type: string
+              format: date-time
+              example: '2024-10-23T10:38:27.173Z'
+            updated_at:
+              type: string
+              format: date-time
+              example: '2024-10-23T10:38:27.173Z'
+
+    HolidayValidationError:
+      type: object
+      properties:
+        type:
+          type: string
+          example: 'JoiValidationError'
+          description: 'Type of error'
+        message:
+          type: string
+          example: 'Validation failed'
+          description: 'General validation error message'
+        details:
+          type: array
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+                example: 'holidayName'
+                description: 'The field that failed validation'
+              message:
+                type: string
+                example: 'holidays name is not allowed to be empty'
+                description: 'Validation error message for the field'
+      required:
+        - type
+        - message
+        - details
+
+    HolidayListResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          example: 'success'
+          description: 'The status of the response'
+        data:
+          type: object
+          properties:
+            holiday:
+              type: array
+              items:
+                $ref: '#/components/schemas/Holiday'
+              description: 'List of holidays'
+            total:
+              type: integer
+              description: 'Total number of holidays'
+              example: 6
+
+    HolidayDetails:
+      type: object
+      properties:
+        holidayId:
+          type: integer
+          example: 24
+        orgId:
+          type: integer
+          example: 3
+        holidayName:
+          type: string
+          example: 'May day'
+        holidayDate:
+          type: string
+          format: Date
+          example: '25-08-2025'
+        holidayType:
+          type: string
+          example: 'National'
+        created_at:
+          type: string
+          format: date-time
+          example: '2024-10-23T10:38:27.173Z'
+        updated_at:
+          type: string
+          format: date-time
+          example: '2024-10-23T10:38:27.173Z'
+
+    HolidayDetailsResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          description: 'Status of the response'
+          example: 'success'
+        data:
+          $ref: '#/components/schemas/HolidayDetails'
+
+    HolidayGeneralError:
+      type: object
+      properties:
+        type:
+          type: string
+          description: 'Type of the error'
+          example: 'GeneralError'
+        message:
+          type: string
+          description: 'Error message'
+          example: 'Holiday not found'
+        details:
+          type: string
+          description: 'Detailed error trace'
+          example: "Error: Holiday not found\n    at GetHolidayStrategies.execute"
+    HolidayMasterDeleteError:
+      type: object
+      properties:
+        type:
+          type: string
+          description: 'Type of the error'
+          example: 'GeneralError'
+        message:
+          type: string
+          description: 'Error message'
+          example: 'You cannot delete master holiday.'
+        details:
+          type: string
+          description: 'Detailed error trace'
+          example: "Error: You cannot delete master holiday.\n    at GetHolidayStrategies.execute"
+
+    HolidayDeleteResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          description: 'Status of the operation'
+          example: 'success'
+        data:
+          type: string
+          description: 'Message confirming the successful deletion of the holiday'
+          example: 'Holiday deleted successfully.'
+
+    HolidayUpdateResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          description: 'Status of the operation'
+          example: 'success'
+        data:
+          type: string
+          description: 'Message confirming the successful deletion of the holiday'
+          example: 'Holiday updated Successfully !'

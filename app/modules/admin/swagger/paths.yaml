@@ -1,0 +1,429 @@
+tags:
+  - name: Admin
+    description: Admin Setting
+
+paths:
+  /admin/allowance:
+    post:
+      summary: Create an allowance
+      tags:
+        - Admin
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Allowance'
+      responses:
+        "201":
+          description: Allowance created successfully
+    get:
+      summary: List all allowances
+      tags:
+        - Admin
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AllowanceList'
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal server error
+  /admin/allowance/{id}:
+    get:
+      summary: Fetch allowance
+      tags:
+        - Admin
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+          description: The alloewance Id
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Allowance'
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal server error
+    put:
+      summary: Update allowance
+      tags:
+        - Admin
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+          description: The alloewance Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Allowance'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Allowance'
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal server error
+  /admin/holiday:
+    post:
+      summary: Create a holiday
+      tags:
+        - Admin
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Holiday'
+      responses:
+        "201":
+          description: Holiday created successfully
+    get:
+      summary: List all Holidays
+      tags:
+        - Admin
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HolidayList'
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal server error
+  /admin/holiday/{id}:
+    get:
+      summary: Fetch Holiday
+      tags:
+        - Admin
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+          description: The holiday Id
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Holiday'
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal server error
+    put:
+      summary: Update Holiday
+      tags:
+        - Admin
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+          description: The holiday Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Holiday'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Holiday'
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal server error
+
+  /admin/p-tax:
+    post:
+      summary: Create a P-tax
+      tags:
+        - Admin
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Ptax'
+      responses:
+        "201":
+          description: p-tax created successfully
+    get:
+      summary: List all P-Tax
+      tags:
+        - Admin
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PtaxList'
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal server error
+  /admin/p-tax/{id}:
+    get:
+      summary: Fetch P-tax
+      tags:
+        - Admin
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+          description: The p-tax Id
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ptax'
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal server error
+
+  /admin/modify-ptax/{id}:
+    post:
+      summary: Update p-tax
+      tags:
+        - Admin
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+          description: The p-tax Id
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ptax'
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal server error
+
+  /admin/labour-welfare-fund/create:
+    post:
+      summary: Create a Labour Welfare Fund
+      tags:
+        - Admin
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LWF'
+      responses:
+        "201":
+          description: lwf created successfully
+  /admin/labour-welfare-fund:
+    get:
+      summary: Fetch all Labour Welfare Fund
+      tags:
+        - Admin
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LWFlist'
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal server error
+  /admin/labour-welfare-fund/{id}:
+      get:
+        summary: Fetch Labour Welfare Fund
+        tags:
+          - Admin
+        parameters:
+          - in: path
+            name: id
+            required: true
+            schema:
+              type: integer
+            description: The lwf Id
+        security:
+          - BearerAuth: []
+        responses:
+          '200':
+            description: Successful response
+            content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/LWF'
+          '401':
+            description: Unauthorized
+          '500':
+            description: Internal server error
+
+  /admin/labour-welfare-fund/update/{id}:
+    post:
+      summary: Update Labour Welfare Fund
+      tags:
+        - Admin
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+          description: The lwf Id
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LWF'
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal server error
+
+  /admin/esi:
+    post:
+      summary: Create ESI
+      tags:
+        - Admin
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ESI'
+      responses:
+        "201":
+          description: esi created successfully
+    get:
+      summary: Fetch All ESI
+      tags:
+        - Admin
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ESIlist'
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal server error
+  /admin/esi/{id}:
+    get:
+      summary: Fetch ESI
+      tags:
+        - Admin
+      security:
+        - BearerAuth: []
+      parameters:
+          - in: path
+            name: id
+            required: true
+            schema:
+              type: integer
+              description: The esi Id
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ESI'
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal server error
+    put:
+      summary: Update ESI
+      tags:
+        - Admin
+      security:
+        - BearerAuth: []
+      parameters:
+          - in: path
+            name: id
+            required: true
+            schema:
+              type: integer
+              description: The esi Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ESI'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ESI'
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal server error
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

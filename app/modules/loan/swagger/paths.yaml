@@ -1,0 +1,80 @@
+paths:
+  /loan:
+    post:
+      summary: Create a Loan
+      description: Create a new loan for an employee.
+      tags:
+        - Loan
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoanRequest'
+      responses:
+        '200':
+          description: Loan created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoanResponse'
+
+    get:
+      summary: List Loans
+      description: Get a list of all loans.
+      tags:
+        - Loan
+      responses:
+        '200':
+          description: A list of loans.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoanListResponse'
+
+  /loan/{loanId}:
+    get:
+      summary: Get Loan Details
+      description: Get details of a specific loan by ID.
+      tags:
+        - Loan
+      parameters:
+        - in: path
+          name: loanId
+          required: true
+          schema:
+            type: integer
+          description: The ID of the loan to retrieve.
+      responses:
+        '200':
+          description: Loan details retrieved successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoanResponse'
+
+    put:
+      summary: Update Loan
+      description: Update an existing loan by ID.
+      tags:
+        - Loan
+      parameters:
+        - in: path
+          name: loanId
+          required: true
+          schema:
+            type: integer
+          description: The ID of the loan to update.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoanRequest'
+      responses:
+        '200':
+          description: Loan updated successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoanResponse'

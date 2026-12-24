@@ -1,0 +1,72 @@
+components:
+  schemas:
+    User:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 3
+          maxLength: 50
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+        user_type:
+          type: string
+          enum: [admin, agent, organization_admin, employee]
+        org_name:
+          type: string
+          minLength: 3
+          maxLength: 100
+      required:
+        - name
+        - email
+        - phone
+        - user_type
+        - org_name
+
+    UserLogin:
+      type: object
+      properties:
+        email:
+          type: string
+          minLength: 3
+          masLength: 50
+        password:
+          type: string
+          minLength: 6
+          maxLength: 255
+      required:
+        - email
+        - password
+
+    UserLoginResponse:
+      type: object
+      properties:
+        emal:
+          type: string
+          format: email
+        user_type:
+          type: string
+          enum: [admin, agent, organization_admin, employee, single]
+        access_token:
+          type: string
+
+    UserUpdate:
+      type: object
+      properties:
+        username:
+          type: string
+          minLength: 3
+          maxLength: 50
+        password:
+          type: string
+          minLength: 6
+          maxLength: 255
+        email:
+          type: string
+          format: email
+        user_type:
+          type: string
+          enum: [admin, agent, organization_admin, employee]

@@ -1,0 +1,19 @@
+tags:
+  - name: Common
+    description: Common
+
+paths:
+  /common/state:
+    get:
+      summary: Get All States
+      tags:
+        - Common
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StateListResponse'
+        '500':
+          description: Internal server error

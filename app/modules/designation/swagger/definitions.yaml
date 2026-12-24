@@ -1,0 +1,180 @@
+components:
+  schemas:
+    Designation:
+      type: object
+      properties:
+        designationName:
+          type: string
+          minLength: 3
+          maxLength: 100
+          description: 'Name of the designation'
+        orgId:
+          type: integer
+          description: 'ID of the organization the designation belongs to'
+      required:
+        - designationName
+        - orgId
+
+    DesignationUpdate:
+      type: object
+      properties:
+        designationName:
+          type: string
+          minLength: 3
+          maxLength: 100
+          description: 'Name of the designation'
+        orgId:
+          type: integer
+          description: 'ID of the organization the designation belongs to'
+
+    DesignationResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          example: 'success'
+        data:
+          type: object
+          properties:
+            designationId:
+              type: integer
+              example: 24
+            orgId:
+              type: integer
+              example: 3
+            designationName:
+              type: string
+              example: 'Finance2'
+            created_at:
+              type: string
+              format: date-time
+              example: '2024-10-23T10:38:27.173Z'
+            updated_at:
+              type: string
+              format: date-time
+              example: '2024-10-23T10:38:27.173Z'
+
+    ValidationError:
+      type: object
+      properties:
+        type:
+          type: string
+          example: 'JoiValidationError'
+          description: 'Type of error'
+        message:
+          type: string
+          example: 'Validation failed'
+          description: 'General validation error message'
+        details:
+          type: array
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+                example: 'deptName'
+                description: 'The field that failed validation'
+              message:
+                type: string
+                example: 'dept name is not allowed to be empty'
+                description: 'Validation error message for the field'
+      required:
+        - type
+        - message
+        - details
+
+    DesignationListResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          example: 'success'
+          description: 'The status of the response'
+        data:
+          type: object
+          properties:
+            designations:
+              type: array
+              items:
+                $ref: '#/components/schemas/Designation'
+              description: 'List of designations'
+            total:
+              type: integer
+              description: 'Total number of designations'
+              example: 6
+
+    DesignationDetails:
+      type: object
+      properties:
+        designation_id:
+          type: integer
+          description: 'ID of the designation'
+          example: 2
+        org_id:
+          type: integer
+          description: 'ID of the organization'
+          example: 1
+        name:
+          type: string
+          description: 'Name of the designation'
+          example: 'Finance'
+        created_at:
+          type: string
+          format: date-time
+          description: 'Timestamp when the designation was created'
+          example: '2024-10-21T22:21:45.475Z'
+        updated_at:
+          type: string
+          format: date-time
+          description: 'Timestamp when the designation was last updated'
+          example: '2024-10-21T22:21:45.475Z'
+
+    DesignationDetailsResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          description: 'Status of the response'
+          example: 'success'
+        data:
+          $ref: '#/components/schemas/DesignationDetails'
+
+    GeneralError:
+      type: object
+      properties:
+        type:
+          type: string
+          description: 'Type of the error'
+          example: 'GeneralError'
+        message:
+          type: string
+          description: 'Error message'
+          example: 'Designation not found'
+        details:
+          type: string
+          description: 'Detailed error trace'
+          example: "Error: Designation not found\n    at GetDesignationStrategies.execute"
+
+    DeleteResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          description: 'Status of the operation'
+          example: 'success'
+        data:
+          type: string
+          description: 'Message confirming the successful deletion of the designation'
+          example: 'Designation deleted successfully.'
+
+    UpdateResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          description: 'Status of the operation'
+          example: 'success'
+        data:
+          type: string
+          description: 'Message confirming the successful deletion of the designation'
+          example: 'Designation updated Successfully !'
